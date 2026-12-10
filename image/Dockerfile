@@ -7,8 +7,8 @@ ENV FARSSH_VERSION=${FARSSH_VERSION}
 ENV FARSSH_DATE=${FARSSH_DATE}
 
 RUN apk add --no-cache openssh
-RUN sed -i "s/AllowTcpForwarding no/AllowTcpForwarding yes/" /etc/ssh/sshd_config
-RUN echo "PasswordAuthentication no" >> /etc/ssh/sshd_config
+COPY sshd_farssh.conf /etc/ssh/sshd_config.d/00-farssh.conf
+RUN sed -i '/^Subsystem/d' /etc/ssh/sshd_config
 
 ADD motd /etc/motd
 ADD entrypoint /farssh-entrypoint
