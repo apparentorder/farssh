@@ -1,0 +1,39 @@
+name: check sshd config
+on:
+  push:
+    paths:
+      - '.github/workflows/sshd-config.yaml'
+      - 'image/**'
+  pull_request:
+    paths:
+      - '.github/workflows/sshd-config.yaml'
+      - 'image/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: build image and verify sshd config
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git clone the repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Build image
+        run: docker build -t farssh-sshd-check image
+
+      - name: Verify sshd effective config
+        run: |
+          docker run --rm --entrypoint /bin/sh farssh-sshd-check -c '
+            set -e
+            ssh-keygen -q -N "" -t ed25519 -f /etc/ssh/ssh_host_ed25519_key
+            sshd -t
+            cfg=$(sshd -T)
+            echo "$cfg" | grep -qi "^allowtcpforwarding yes$"
+            echo "$cfg" | grep -qi "^passwordauthentication no$"
+            if echo "$cfg" | grep -qi "^subsystem[[:space:]].*sftp"; then
+              echo "sftp subsystem still configured" >&2
+              exit 1
+            fi
+          '
