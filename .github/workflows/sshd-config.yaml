@@ -36,6 +36,12 @@ jobs:
             echo "$cfg" | grep -qi "^x11forwarding no$"
             echo "$cfg" | grep -qi "^permittunnel no$"
             echo "$cfg" | grep -qi "^compression no$"
+            echo "$cfg" | grep -qi "^ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com$"
+            echo "$cfg" | grep -qi "^macs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com$"
+            echo "$cfg" | grep -qi "^hostkeyalgorithms ssh-ed25519$"
+            echo "$cfg" | grep -qi "^pubkeyacceptedalgorithms ssh-ed25519$"
+            echo "$cfg" | grep -qi "^allowstreamlocalforwarding no$"
+            echo "$cfg" | grep -qi "^authenticationmethods publickey$"
             if echo "$cfg" | grep -qi "^subsystem[[:space:]].*sftp"; then
               echo "sftp subsystem still configured" >&2
               exit 1
