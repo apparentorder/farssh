@@ -12,8 +12,8 @@ class FarsshSshKeyHandler:
 		self.farssh_args = farssh_args
 		self.known_hosts_file = f"{self._tempdir.name}/known-hosts"
 
-		subprocess.run(["ssh-keygen", "-q", "-N", "", "-t", "ed25519", "-f", f"{self._tempdir.name}/ssh_host_ed25519_key"], check = True)
-		subprocess.run(["ssh-keygen", "-q", "-N", "", "-t", "ed25519", "-f", f"{self._tempdir.name}/ssh_login_key"], check = True)
+		subprocess.run(["ssh-keygen", "-q", "-N", "", "-t", "ed25519", "-C", "farssh-ephemeral", "-f", f"{self._tempdir.name}/ssh_host_ed25519_key"], check = True)
+		subprocess.run(["ssh-keygen", "-q", "-N", "", "-t", "ed25519", "-C", "farssh-ephemeral", "-f", f"{self._tempdir.name}/ssh_login_key"], check = True)
 
 		self.ed25519_host_key_file =      f"{self._tempdir.name}/ssh_host_ed25519_key"
 		self.ed25519_host_key_pub_file =  f"{self._tempdir.name}/ssh_host_ed25519_key.pub"

@@ -8,6 +8,7 @@ def build_commands(args, ssh_keys, ip_address, database):
 	ssh_command += [ "-p", args.ssh_port ]
 	ssh_command += [ "-o", f"IdentityFile {ssh_keys.login_key_file}" ]
 	ssh_command += [ "-o", f"IdentitiesOnly yes" ]
+	ssh_command += [ "-o", f"AddKeysToAgent no" ]
 	ssh_command += [ "-o", f"UserKnownHostsFile {ssh_keys.known_hosts_file}" ]
 	ssh_command += [ "-o", f"StrictHostKeyChecking yes" ]
 	ssh_command += [ "-o", f"ExitOnForwardFailure yes" ]
